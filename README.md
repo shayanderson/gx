@@ -195,7 +195,9 @@ See the [Map example](examples/map/main.go) for a complete runnable demonstratio
 
 #### `OverflowQueue[T]`
 
-Processes items with workers, buffering excess items in FIFO or LIFO order.
+Processes items with workers. When the primary queue fills, new items go into a
+secondary buffer that grows on demand up to an optional limit. As space opens
+after workers finish items, the queue refills from overflow in FIFO or LIFO order.
 
 ```go
 q := gx.NewOverflowQueue(gx.OverflowQueueOptions[int]{
